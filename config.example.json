@@ -1,0 +1,10 @@
+{
+  "n": 500,
+  "missing": 0.3,
+  "mechanism": "MAR",
+  "strength": 1.2,
+  "reps": 1000,
+  "seed": 2026,
+  "propensity": "linear",
+  "outcome": "linear"
+}

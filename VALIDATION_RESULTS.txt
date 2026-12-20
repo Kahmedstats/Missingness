@@ -1,0 +1,20 @@
+linear linear AIPW bias -0.0041
+linear constant AIPW bias -0.0055
+constant linear AIPW bias -0.0028
+constant constant AIPW bias 0.4265
+MAR {"cc":{"bias":0.4264795051424821,"rmse":0.43580782852764227,"coverage":0.002,"n":1000},"mi":{"bias":0.4264795051424821,"rmse":0.43580782852764227,"coverage":0.002,"n":1000},"reg":{"bias":-0.0027702620563898606,"rmse":0.08599368917995505,"coverage":0.956,"n":1000},"ipw":{"bias":-0.004715866327583473,"rmse":0.09446822678535427,"coverage":0.942,"n":1000},"hajek":{"bias":-0.0046971467630803065,"rmse":0.10416511278495316,"coverage":0.942,"n":1000},"aipw":{"bias":-0.0040525416272036985,"rmse":0.08873717313212696,"coverage":0.953,"n":1000}}
+MCAR {"cc":{"bias":-0.003335389773697184,"rmse":0.09548415552694259,"coverage":0.952,"n":1000},"mi":{"bias":-0.003335389773697184,"rmse":0.09548415552694259,"coverage":0.845,"n":1000},"reg":{"bias":-0.0011873075842712133,"rmse":0.08529354758885092,"coverage":0.957,"n":1000},"ipw":{"bias":-0.0011949731319407242,"rmse":0.08537959843861141,"coverage":0.955,"n":1000},"hajek":{"bias":-0.0012029205864394488,"rmse":0.08537885689293562,"coverage":0.955,"n":1000},"aipw":{"bias":-0.001191184724013583,"rmse":0.08529953327696463,"coverage":0.957,"n":1000}}
+MNAR {"cc":{"bias":0.515958682691394,"rmse":0.5233446207225027,"coverage":0,"n":1000},"mi":{"bias":0.515958682691394,"rmse":0.5233446207225027,"coverage":0,"n":1000},"reg":{"bias":0.1803940518913847,"rmse":0.19809317459014206,"coverage":0.422,"n":1000},"ipw":{"bias":0.18223568942967727,"rmse":0.20045271752508098,"coverage":0.417,"n":1000},"hajek":{"bias":0.18146649502294654,"rmse":0.20104658579857543,"coverage":0.449,"n":1000},"aipw":{"bias":0.18276492304780367,"rmse":0.2006393688254016,"coverage":0.416,"n":1000}}
+PASS: reproducibility, benchmark identities, bias/RMSE arithmetic, coverage bounds, no missingness, calibration, MCAR/MAR/MNAR, nuisance misspecification, control boundaries.
+PASS: masked-outcome invariance, batch invariance, input validation, independent quadrature, RMSE MCSE.
+PASS: Wilson boundaries, paired squared-error identity, common-success denominator, population CC benchmark, matched nuisance scenarios.
+PASS: regression imputation and Hajek benchmarks, constant-model identities, effective sample size bounds, no-missing weight diagnostics.
+PASS: DOM-contract rerun, research table, paired-reference selector, nuisance and mechanism comparisons, metric selector, export action, MNAR warning.
+PASS: six estimator rows, weighting diagnostics, LaTeX export, missingness-rate grid.
+PASS: independent point/stacked SE/ESS cross-check MAR linear linear
+PASS: independent point/stacked SE/ESS cross-check MAR linear constant
+PASS: independent point/stacked SE/ESS cross-check MAR constant linear
+PASS: independent point/stacked SE/ESS cross-check MNAR linear linear
+PASS: independent point/stacked SE/ESS cross-check MCAR constant constant
+
+PASS: unique HTML IDs and all local dependencies present.

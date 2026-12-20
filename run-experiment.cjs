@@ -1,0 +1,13 @@
+'use strict';
+const fs = require('node:fs');
+const Lab = require('./engine.js');
+const c = JSON.parse(fs.readFileSync(process.argv[2] || 'config.example.json', 'utf8'));
+const state = Lab.setup(c);
+while (state.records.length < c.reps) Lab.step(state, Math.min(100, c.reps-state.records.length));
+const summary = Lab.summarize(state);
+for (const m of Object.values(summary.methods)) delete m.vals;
+fs.writeFileSync('experiment-summary.json', JSON.stringify({config:c,truth:Lab.truth,simulationEngine:'1.3',summary,weightDiagnostics:Lab.diagnostics(state)},null,2)+'\n');
+const keys=Lab.METHODS, fields=['replication','actual_missing','minimum_fitted_p','weight_ess','weight_ess_fraction','max_weight',...keys.flatMap(k=>['estimate','se','lower','upper'].map(v=>k+'_'+v))];
+const lines=state.records.map((o,i)=>[i+1,o.missing,o.minP??'',o.weightDiag?.ess??'',o.weightDiag?.essFraction??'',o.weightDiag?.maxWeight??'',...keys.flatMap(k=>o[k]?[o[k].theta,o[k].se,o[k].lo,o[k].hi]:['','','',''])].join(','));
+fs.writeFileSync('experiment-replications.csv',[fields.join(','),...lines].join('\n')+'\n');
+console.table(Object.fromEntries(keys.map(k=>[k,summary.methods[k]])));
